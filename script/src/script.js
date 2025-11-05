@@ -66,7 +66,13 @@ const updateScore = () => {
   if (attempts <= maxAttempts) {
     score.textContent = `Attempt ${attempts} of ${maxAttempts}`;
   }
-
+  const value = secondRow[0].style.backgroundImage;
+  const isWin = secondRow.every((el) => el.style.backgroundImage === value);
+  
+  if (isWin && attempts <= maxAttempts) {
+	gameOver(isWin);
+  }
+  
   // If attempts have reached the limit, check for win/lose
   if (attempts >= maxAttempts) {
     gameOver();
@@ -103,12 +109,8 @@ let intermission = false;
 let timeoutId;
 
 // Finish the game
-const gameOver = () => {
+const gameOver = (isWin) => {
   intermission = true;
-
-  // Check if middle row has all 3 matching symbols → Win
-  const value = secondRow[0].style.backgroundImage;
-  const isWin = secondRow.every((el) => el.style.backgroundImage === value);
 
   // Display appropriate message
   if (isWin) {
